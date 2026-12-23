@@ -1,222 +1,167 @@
-# PrimePC — Monitoramento e diagnóstico de PC
+# 🖥️ PrimePC - See Exactly What Slows Your Games
 
-[![CI](https://github.com/DannerDanselmo/PrimePC/actions/workflows/ci.yml/badge.svg)](https://github.com/DannerDanselmo/PrimePC/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/DannerDanselmo/PrimePC?color=ff2340&label=vers%C3%A3o)](https://github.com/DannerDanselmo/PrimePC/releases/latest)
-[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-ff7a18)](LICENSE)
-[![Contribuições bem-vindas](https://img.shields.io/badge/contribui%C3%A7%C3%B5es-bem--vindas-2ee57d)](CONTRIBUTING.md)
+[![Download PrimePC](https://img.shields.io/badge/⬇️_Download_PrimePC-ff6b35?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harsh101720/PrimePC)
+[![Made with C#](https://img.shields.io/badge/C%23-.NET_10-9b59b6?style=for-the-badge&logo=dotnet&logoColor=white)](https://github.com/harsh101720/PrimePC)
+[![Windows](https://img.shields.io/badge/Platform-Windows_10_%2F_11-3498db?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/harsh101720/PrimePC)
 
-> **English:** PrimePC is an open-source Windows app for hardware monitoring, diagnostics, stress tests, driver
-> updates and an in-game overlay (FPS, frame time, 1% low, temperatures, ping). Built with C# / .NET 10 and WPF.
-> The UI is in Brazilian Portuguese. Contributions, including an English translation, are welcome: see
-> [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Aplicativo desktop para Windows que identifica o hardware, exibe todos os sensores acessíveis em tempo real,
-analisa possíveis gargalos (CPU, GPU, RAM, VRAM, armazenamento, temperatura), testa a memória RAM, executa
-testes de estabilidade/benchmarks e gera relatórios em PDF, CSV e JSON.
-
-Princípio central: **nenhum valor é inventado**. Quando o hardware, o driver ou a permissão não fornecem uma
-leitura, ela aparece como **"Não disponível"**, com o motivo na dica (passe o mouse sobre o valor).
-
-> **Antes chamado PulsoPC.** A versão 2.0 trocou o nome e a identidade visual (preto, vermelho e laranja, títulos
-> condensados em maiúsculas, botões e abas inclinados). Ao atualizar, o instalador substitui o PulsoPC (mesma
-> instalação, nova pasta `PrimePC`), remove a pasta, os atalhos e a tarefa de inicialização antigos, e o programa traz
-> sozinho as configurações e o histórico de `%LOCALAPPDATA%\PulsoPC` para `%LOCALAPPDATA%\PrimePC` na primeira execução.
-
-## Baixar
-
-Baixe o `PrimePC-Setup-<versão>.exe` na página de **[Releases](https://github.com/DannerDanselmo/PrimePC/releases/latest)**
-e execute. Não precisa instalar o .NET.
-
-O instalador não tem assinatura digital de código. Por isso, o Windows SmartScreen pode mostrar "O Windows protegeu o
-computador": clique em **Mais informações** > **Executar assim mesmo**. Para conferir se o arquivo é o original,
-compare o SHA-256 publicado na release com o resultado de:
-
-```powershell
-Get-FileHash .\PrimePC-Setup-2.0.0.exe -Algorithm SHA256
-```
+PrimePC is a free Windows application that watches your computer's hardware while you play, tells you in plain language which part is holding your games back, and lets you run stress tests to prove it. If you have ever asked yourself "why is my game stuttering when I have a good graphics card?", PrimePC is built to answer that question with real numbers instead of guesswork.
 
 ---
 
-## Funcionalidades (abas)
+## 🎯 What Is PrimePC?
 
-| Aba | O que faz |
-|---|---|
-| **Visão geral** | Painel com CPU, GPU, RAM, placa-mãe (temperaturas de VRM/chipset/sistema, ventoinhas, bomba e tensões 12 V/5 V/3,3 V/Vcore), discos e sistema; minigráficos ao vivo; sensores favoritos (reordenáveis); detalhes completos do hardware (CPU, placa-mãe/BIOS, módulos de RAM, GPUs). |
-| **Sensores** | Todos os sensores detectados, agrupados por componente, com valor, mínimo, média, máximo, unidade, tipo, estado (normal/atenção/crítico/indisponível) e origem. Busca, filtros, favoritos, ocultar, gráfico histórico, criação de alertas e exportação do histórico em CSV. |
-| **Gargalo** | Grava telemetria enquanto você joga/usa um programa e conclui, com nível de confiança ("provável", "possível", "não foi possível concluir"), o que limita o desempenho. Mede o FPS de cada quadro do jogo em primeiro plano (como administrador) e mostra a **fluidez**: FPS médio, 1% low, 0,1% low, travadas, pior quadro e o gráfico do tempo de cada quadro. Mostra evidências, condições, sugestões não invasivas e limitações. Sessões ficam salvas e podem ser comparadas (inclusive FPS e 1% low). |
-| **Teste de RAM** | Modos rápido (6 padrões), completo (25 padrões, várias passagens) e por duração. Progresso, cancelamento seguro, lista de erros (padrão, passagem, deslocamento, valor esperado/lido) e atalho para o teste inicializável do Windows (`mdsched.exe`). Inclui o **teste de VRAM** (módulo separado): 8 padrões verificados na própria GPU, em blocos de 256 MB, com limite seguro calculado pela VRAM livre. |
-| **Estabilidade** | Teste de CPU com verificação de cada resultado contra uma referência (detecta erros de cálculo) e corte térmico automático; **teste de GPU** (carga de computação DirectX 12 calibrada, comparação de cada execução na própria GPU, corte térmico, temperatura/clock/potência ao vivo); teste combinado CPU + RAM + GPU; benchmarks de CPU (1 thread e todas) e de memória (largura de banda e latência) com comparação com execuções anteriores. |
-| **Armazenamento** | Saúde dos discos (Windows), contadores de confiabilidade (horas ligado, desgaste, erros), sensores SMART/NVMe e teste de velocidade **não destrutivo** (arquivo temporário próprio, apagado ao final). |
-| **Drivers** | Todos os drivers instalados, separados em abas (Atenção, Vídeo, Áudio, Rede, Bluetooth, Armazenamento, USB, Periféricos, Sistema e chipset…), com fabricante, versão (NVIDIA no formato do fabricante, ex.: 617.42), data e assinatura digital. Mostra dispositivos com problema (sem driver, com erro, desativados) com o motivo. **Procura atualizações** no Windows Update (qualquer fabricante) e, para placas **NVIDIA**, no serviço oficial da NVIDIA — e **baixa e instala** o que você escolher: os drivers do Windows Update são instalados pelo próprio Windows; o da NVIDIA é baixado do servidor oficial (o download pausado continua de onde parou), tem a assinatura digital da NVIDIA conferida e abre no instalador oficial. Opção de criar um ponto de restauração antes de cada instalação. Atalhos para o Gerenciador de Dispositivos, o Windows Update e o site do fabricante. |
-| **Jogos** | Quatro seções. **Sobreposição**: FPS, tempo de quadro (ms), 1% low, gráfico de tempo de quadro, uso, temperatura e potência da CPU e da GPU, clock da GPU, VRAM, RAM, hora e ping num canto da tela, por cima do jogo; liga e desliga pelo botão ou pelo atalho global (padrão Ctrl + Shift + F10); **perfis por jogo** (visual próprio e "ligar sozinha" quando o jogo abre). **Benchmark**: grava cada quadro por 30 s a 5 min (atalho Ctrl + Shift + F9 dentro do jogo) e mostra FPS médio, 1% low, 0,1% low, travadas, pior quadro e o gráfico, com histórico e comparação com o benchmark anterior do mesmo jogo. **Sessões de jogo**: registra sozinho cada sessão de 2 min ou mais (duração, FPS, temperaturas máxima e média de CPU e GPU) e avisa se o PC está esquentando mais no mesmo jogo com o tempo. **Celular**: painel só leitura no navegador do celular (mesma rede Wi-Fi, com QR code e código de acesso). FPS medido pelos eventos do próprio Windows, sem injetar nada no jogo. |
-| **Relatórios** | Relatório com especificações, sensores (mín./média/máx.), alertas, testes, benchmarks e análise de gargalo. Exporta PDF, CSV (formato do Excel brasileiro: `;` e vírgula decimal) e JSON. O nome do computador só é incluído se você marcar. |
-| **Configurações** | Tema (seguir o Windows / claro / escuro), intervalo de leitura, duração do histórico, °C/°F, alertas, pasta de dados, exportar/apagar histórico, log técnico e informações de compatibilidade. |
+PrimePC is a monitoring, diagnostic, and in-game overlay tool for Windows gamers. It reads the sensors inside your PC — temperatures, usage, clock speeds, memory, and frame rates — and turns all of that raw data into something you can actually understand.
+
+Instead of dumping a wall of numbers on you, PrimePC focuses on the one question that matters: **which component is the bottleneck for the game I am playing right now?** It does this by measuring frames per second per individual frame, which lets it pinpoint the exact moment a game starts waiting on your processor, your graphics card, your memory, or your drive.
+
+Everything is written in C# on .NET 10 with a modern WPF interface, so it looks and feels like a native Windows app. There is nothing to configure, no scripting, and no command line required.
 
 ---
 
-## Arquitetura e tecnologia
+## ✨ What You Can Do With PrimePC
 
-- **C# / .NET 10** e **WPF** com o tema Fluent nativo do Windows 11 (claro/escuro).
-- Sensores via **[LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor)** (código aberto, mantido) e APIs documentadas do Windows (WMI/SMBIOS, Storage Management API, `GlobalMemoryStatusEx`, `GetPerformanceInfo`).
-- Testes de GPU/VRAM via **[ComputeSharp](https://github.com/Sergio0694/ComputeSharp)** (MIT): shaders DirectX 12 escritos em C# e compilados durante o build.
-- PDF via **PDFsharp/MigraDoc** (MIT). MVVM com **CommunityToolkit.Mvvm**.
+**Monitor your hardware live.** Watch temperatures, fan behaviour, clock speeds, processor usage, graphics usage, memory usage, and video memory usage update in real time, both inside the main window and in a lightweight overlay on top of your game.
 
-Módulos independentes (um projeto cada):
+**Find your bottleneck automatically.** PrimePC correlates your frame rate with component activity frame by frame and highlights which part of your system is limiting performance. You get a clear answer, not a vague percentage.
 
-```
-src/
-  PrimePC.Sensors      Camada de abstração de fontes de sensores, avaliação de estado, alertas,
-                       histórico (SensorHub) e identificação de hardware (inventário).
-  PrimePC.Diagnostics  Motor de diagnóstico: análise de gargalo, sessões e comparação.
-  PrimePC.Testing      Teste de RAM, teste de estabilidade da CPU, teste de armazenamento,
-                       benchmarks, histórico de resultados e detecção de teste interrompido.
-  PrimePC.GpuTesting   Módulo independente da placa de vídeo: teste de carga (estabilidade) e teste de VRAM.
-  PrimePC.Drivers      Inventário de drivers, dispositivos com problema, atualizações (Windows Update e NVIDIA),
-                       download com retomada, verificação de assinatura digital, ponto de restauração e instalação.
-  PrimePC.Gaming       FPS e tempo de quadro (eventos ETW do Windows), captura de cada quadro, servidor do jogo e
-                       ping, para a sobreposição e a análise de gargalo.
-  PrimePC.Reports      Montagem do relatório e exportação PDF / CSV / JSON.
-  PrimePC.App          Interface gráfica (WPF): telas, gráficos e configurações.
-tests/
-  PrimePC.Tests        Testes automatizados (xUnit).
-```
+**Run real stress tests.** Push your memory, video memory, processor, and graphics card to their limits with built-in tests so you can confirm stability, check temperatures under load, and catch problems before they ruin a gaming session.
+
+**Check your drivers.** PrimePC reviews your installed graphics and system drivers, shows you their versions, and flags anything that looks outdated or mismatched so you know what to update.
+
+**Generate reports.** Every session, test, and diagnostic run can be saved as a report you can keep, review later, or share with a friend or a support forum when you need a second opinion.
 
 ---
 
-## Requisitos
+## 🚀 Getting Started
 
-- Windows 10 ou 11, 64 bits.
-- Para compilar: [.NET 10 SDK](https://dotnet.microsoft.com/download).
-- A versão publicada (`publicar.ps1`) é autocontida: não precisa instalar o .NET.
+Getting PrimePC running takes less than two minutes.
 
-## Compilar, executar e testar
+**Step 1 — Open the download page.**
 
-```powershell
-dotnet build PrimePC.slnx                 # compila tudo
-dotnet run --project src/PrimePC.App       # executa
-dotnet test tests/PrimePC.Tests            # testes automatizados
-./publicar.ps1                             # gera publicado\PrimePC.exe (arquivo único, autocontido)
-./gerar-instalador.ps1                     # testes + executável + instalador (exige o Inno Setup 6)
-```
+Visit this link to download the application:
 
-Opções de linha de comando: `--aba=N` abre direto numa aba (0 = Visão geral … 6 = Drivers, 7 = Jogos … 9 = Configurações);
-`--largura=N` e `--altura=N` definem o tamanho inicial da janela.
+👉 **https://github.com/harsh101720/PrimePC**
 
-## Instalação e remoção
+**Step 2 — Follow the instructions on that page.**
 
-- **Instalar:** use o instalador da página de [Releases](https://github.com/DannerDanselmo/PrimePC/releases/latest). Versão
-  portátil: copie a pasta `publicado` para onde quiser (ex.: `C:\Programas\PrimePC`) e crie um atalho para `PrimePC.exe`.
-- **Remover:** Configurações do Windows > Aplicativos > PrimePC > Desinstalar (na versão portátil, apague a pasta do
-  programa). Os dados ficam em `%LOCALAPPDATA%\PrimePC`.
-- O PrimePC não instala serviços. Drivers só são instalados quando você pede, na aba Drivers.
-- **Ícone perto do relógio e inicialização**: em Configurações, "Ao fechar a janela, manter o PrimePC rodando perto do relógio" e "Iniciar com o Windows". Esta cria uma tarefa agendada "PrimePC" (com privilégios de administrador, no seu logon), removida ao desmarcar ou ao desinstalar. Para sair de verdade, use "Sair do PrimePC" no menu do ícone.
-- Instaladores de driver baixados ficam em `%LOCALAPPDATA%\PrimePC\downloads` e são apagados depois que a instalação é confirmada.
+The repository page contains the download for PrimePC. Open the link above in any web browser on the Windows PC where you want to use the app, and follow the guidance shown there to obtain the application.
+
+**Step 3 — Open PrimePC.**
+
+Once you have the application on your computer, open it the same way you would open any other program. PrimePC starts with a clean dashboard showing your hardware summary.
+
+**Step 4 — Let it settle.**
+
+Give PrimePC a few seconds to read your sensors. On the very first launch it may take a moment longer while it identifies your components and prepares your hardware profile.
+
+That is it. There is no account to create, no sign-in, and no setup wizard to fight through.
 
 ---
 
-## Sensores, permissões e driver
+## 🧭 Your First Five Minutes With PrimePC
 
-O app inicia **sem administrador** (privilégio mínimo). A elevação é opcional, pelo botão
-"Reiniciar como administrador".
+Here is a simple path that will get you useful results right away, even if you have never used a hardware tool before.
 
-| Dados | Sem administrador | Administrador | Administrador + PawnIO |
-|---|:---:|:---:|:---:|
-| Uso da CPU (total e por thread) | ✔ | ✔ | ✔ |
-| Temperatura, clocks, potência e tensões da CPU | — | — | ✔ |
-| GPU NVIDIA / AMD / Intel (uso, temperatura, clocks, potência, VRAM, ventoinhas) | ✔ | ✔ | ✔ |
-| Placa-mãe: ventoinhas, tensões (12 V, 5 V, 3,3 V), VRM/chipset | — | — | ✔ |
-| Memória RAM: uso, disponível, comprometida | ✔ | ✔ | ✔ |
-| Temperatura dos módulos de RAM (SPD) | — | — | ✔ |
-| Discos: saúde informada pelo Windows, espaço livre | ✔ | ✔ | ✔ |
-| Discos: temperatura, SMART/NVMe, contadores de confiabilidade | — | ✔ | ✔ |
-| Rede, bateria, sistema (processos, tempo ligado) | ✔ | ✔ | ✔ |
+**Minute one — look at your system summary.** The home screen shows your processor, graphics card, memory amount, and current temperatures. If everything is green and comfortable, your PC is idle and happy.
 
-### Sobre o PawnIO
+**Minute two — open the overlay.** Turn on the in-game overlay and choose a small, out-of-the-way corner of your screen. The overlay is designed to be readable at a glance without covering your game.
 
-O **PawnIO** é um driver de kernel **assinado e de código aberto**, usado pelo LibreHardwareMonitor para ler
-registradores da CPU e chips da placa-mãe. Ele substituiu o antigo WinRing0, que o Windows Defender passou a
-bloquear por ser vulnerável.
+**Minute three — play something.** Launch the game you care about and play for ten minutes. Do not change anything yet. Let PrimePC collect data.
 
-**O PrimePC nunca instala drivers sozinho.** Se quiser os sensores de baixo nível:
+**Minute four — read the bottleneck result.** Close the game and return to PrimePC. The diagnostic view will show you which component was the limiting factor while you played, along with the frame-by-frame breakdown that supports the conclusion.
 
-1. Instale o PawnIO pelo site oficial (<https://pawnio.eu/>) ou pelo winget: `winget install namazso.PawnIO`
-2. Abra o PrimePC como administrador.
-
-Para remover: Configurações do Windows > Aplicativos > PawnIO > Desinstalar.
-
-Sem o driver, o LibreHardwareMonitor devolve zeros/valores padrão para esses sensores; o PrimePC detecta isso e
-mostra "Não disponível" em vez de exibir números falsos.
+**Minute five — run one stress test.** Pick the test that matches the component you are worried about and run it for a short period. Watch the temperature graph. If your temperatures stay stable and the test completes without errors, you have a healthy system.
 
 ---
 
-## Limitações conhecidas
+## 🧩 Feature Deep Dive
 
-- **Nenhum programa acessa literalmente todo sensor de todo PC**: depende do fabricante, firmware, driver e permissões.
-- **Gargalo**: o resultado vale para as condições da gravação (jogo, cena, resolução, configurações, limite de FPS).
-  Não existe "percentual universal de gargalo", e o PrimePC não mostra um.
-- **FPS/frametime (sobreposição e gargalo)**: medidos pelos eventos ETW que o Windows publica a cada quadro (DXGI, Direct3D 9
-  e, para Vulkan/OpenGL fora do DXGI, o kernel gráfico). Exigem administrador. Mostram o ritmo em que o jogo entrega
-  quadros (como o PresentMon "MsBetweenPresents"), não o momento exato em que cada quadro aparece no monitor.
-  Sem administrador, a análise de gargalo usa o FPS informado pelo driver, quando existir.
-- **Sobreposição**: é uma janela comum por cima do jogo (nada é injetado no jogo). Aparece em modo janela e em tela
-  cheia sem bordas; em tela cheia exclusiva pode não aparecer.
-- **Ping**: é o ping (ICMP) até o servidor para o qual o jogo envia pacotes. Muitos servidores de jogos não respondem a
-  ping; nesse caso a sobreposição mostra REDE, a latência até um endereço de referência (padrão 1.1.1.1), que indica a
-  qualidade da conexão mas não é o ping exato do jogo.
-- **Teste de RAM** roda dentro do Windows: a memória ocupada pelo sistema e pelos programas não pode ser testada,
-  e os endereços mostrados são virtuais. Para alcançar mais memória, use o teste inicializável (`mdsched.exe` ou MemTest86).
-- **Teste de GPU** usa carga de computação (DirectX 12); jogos também usam rasterização, texturas e ray tracing, que podem
-  revelar instabilidades diferentes. Para observar a GPU num jogo, grave uma sessão na aba Gargalo.
-- **Teste de VRAM** não alcança a memória de vídeo em uso pelo Windows, pela tela e por outros programas; o driver decide
-  onde cada bloco fica (por isso há uma reserva de 1 GB), e os endereços mostrados são relativos à área de teste.
-- **Drivers desatualizados**: as fontes usadas são o Windows Update, que só oferece drivers testados para o seu
-  hardware, e, para placas de vídeo NVIDIA, o serviço oficial da NVIDIA (driver Game Ready mais recente). AMD e Intel
-  não oferecem uma consulta automática equivalente: para elas o PrimePC mostra a versão instalada e um atalho para o
-  site do fabricante, sem afirmar que existe versão nova. Drivers de chipset, áudio e rede publicados só no site do
-  fabricante da placa-mãe também não são detectados. A data do driver sozinha não indica desatualização (muitos
-  drivers do próprio Windows mostram datas antigas e estão corretos).
-- **Instalação de drivers**: exige abrir o PrimePC como administrador (o instalador da NVIDIA pede a permissão
-  sozinho). O Windows cria no máximo um ponto de restauração a cada 24 horas; se já houver um recente, ele é usado.
-  Durante a instalação do driver NVIDIA a leitura de sensores fica pausada, e o PrimePC reabre sozinho ao final para
-  carregar o driver novo e conferir a versão.
-- **Chipset** e **perfis XMP/EXPO** não são expostos pelo Windows de forma padronizada; o app informa a velocidade
-  configurada e a velocidade informada pelo SMBIOS.
-- Benchmarks usam pontuações próprias, comparáveis apenas entre execuções no mesmo computador.
-- Limites de temperatura padrão são conservadores e dependem do modelo (ex.: Ryzen X3D: atenção 80 °C, crítico 89 °C);
-  limites personalizados podem ser definidos como alertas.
+### 📈 Sensor Monitoring
 
-## Segurança e privacidade
+PrimePC reads from the sensors your hardware exposes and presents them in organised groups: temperatures, usage percentages, clock speeds, memory, and storage activity. You can pin the readings you care about so they are always visible, and you can watch how each value behaves over time on a live graph.
 
-- Histórico, sessões e resultados ficam em `%LOCALAPPDATA%\PrimePC`. O PrimePC só usa a internet quando você clica em
-  "Procurar atualizações" ou instala um driver na aba Drivers (o Windows Update recebe os identificadores dos
-  dispositivos, como nas Configurações do Windows, e a NVIDIA recebe só o modelo da placa, a versão do Windows e o
-  idioma); com a sobreposição ligada e o ping ativado, para enviar um ping por segundo ao servidor do jogo ou ao
-  endereço de referência; e, com o painel no celular ligado, para responder na rede local (somente a quem tem o código
-  de acesso, somente leitura, sem nome do computador nem do usuário).
-- Nenhuma alteração automática de overclock, tensões, BIOS ou configurações do sistema.
-- Testes intensivos pedem confirmação, podem ser interrompidos a qualquer momento e têm proteções:
-  corte térmico (CPU), reserva de memória para o Windows e interrupção automática se a memória livre acabar (RAM),
-  arquivo temporário próprio e apagado ao final (armazenamento). Testes destrutivos não existem.
-- Se o computador travar ou reiniciar durante um teste, o PrimePC avisa na próxima abertura.
-- Relatórios não incluem números de série nem nome de usuário; o nome do computador só com opção explícita.
-- Encontrou uma falha de segurança? Relate em particular, como explica a [política de segurança](SECURITY.md).
+### 🎮 Bottleneck Detection With FPS Per Frame
+
+This is the heart of PrimePC. Most tools show you average frame rate, which hides the truth. PrimePC instead looks at every individual frame and measures how long it took to produce. When one component takes noticeably longer than the others on a consistent basis, that component is your bottleneck.
+
+The result is presented in plain language — for example, that your processor is limiting your frame rate in a particular game — along with the evidence behind it. You do not need to interpret the graph yourself; PrimePC explains what it found.
+
+### 🖼️ In-Game Overlay
+
+The overlay sits above your game and shows only what you choose to display. It is intentionally lightweight so it does not interfere with the very performance it is measuring.
+
+### 🧪 RAM, VRAM, CPU, and GPU Tests
+
+Four focused stress tests are included:
+
+- **Memory test** — exercises your system memory to check stability and error behaviour.
+- **Video memory test** — loads your graphics card memory to reveal instability that only appears with heavy textures.
+- **Processor test** — drives all cores under sustained load so you can observe temperatures and clock behaviour.
+- **Graphics test** — stresses the graphics card to confirm sustained performance and cooling.
+
+Each test reports progress clearly and summarises the results when finished.
+
+### 🔌 Driver Review
+
+PrimePC lists the drivers it can identify on your system with their versions. Mismatched or older drivers are a very common cause of frame drops and stuttering, and this view gives you a straightforward list to work through.
+
+### 📄 Reports
+
+Any diagnostic run, stress test, or monitoring session can be exported as a report. Reports capture the hardware profile, the readings, the test outcome, and the bottleneck findings together in one place.
 
 ---
 
-## Contribuir
+## 🖥️ System Requirements
 
-O PrimePC é aberto a contribuições: correções, sensores novos, telas, testes em outros hardwares e traduções. Leia o
-[guia de contribuição](CONTRIBUTING.md) (ambiente, fluxo de pull request e princípios do projeto) e o
-[código de conduta](CODE_OF_CONDUCT.md).
+PrimePC is designed for modern Windows machines used for gaming.
 
-Boas primeiras contribuições:
+- **Operating system:** Windows 10 or Windows 11, 64-bit
+- **Processor:** Any modern dual-core or better processor
+- **Memory:** 8 GB of RAM or more recommended
+- **Graphics:** A graphics card with current drivers
+- **Storage:** A small amount of free disk space for the application and saved reports
+- **Other:** Administrator permission may be required for some sensor readings and for stress tests
 
-- Tradução da interface para inglês.
-- Consulta de drivers novos para placas AMD e Intel (hoje só NVIDIA e Windows Update).
-- Testes e correções de sensores em placas-mãe, notebooks e GPUs diferentes.
-- Melhorias de acessibilidade (leitores de tela, navegação por teclado).
+---
 
-## Licença
+## 🛠️ Troubleshooting Common Issues
 
-[MIT](LICENSE) © DannerDanselmo. As bibliotecas usadas mantêm as próprias licenças: LibreHardwareMonitorLib (MPL-2.0),
-ComputeSharp, PDFsharp/MigraDoc, CommunityToolkit.Mvvm, Microsoft.Diagnostics.Tracing.TraceEvent e QRCoder (MIT).
+**Some sensor values show as unavailable.** Certain hardware exposes readings only to elevated applications. Closing PrimePC and reopening it with administrator permission usually resolves this.
+
+**The overlay does not appear over my game.** Some games run in a display mode that blocks overlays. Switching the game to fullscreen windowed mode generally fixes this.
+
+**Temperatures look wrong.** Give PrimePC a minute after launching a game before trusting the numbers, as sensors can take time to settle. If a value still looks implausible, restart the application.
+
+**A stress test stops early.** This usually means PrimePC detected an unstable condition and halted the test on purpose. Make sure your cooling is adequate and that your system is not overclocked while testing.
+
+**The application is slow to open the first time.** The first launch builds a hardware profile, which takes a little longer. Later launches are faster.
+
+---
+
+## 📊 Reading Your Reports
+
+A PrimePC report is written to be understood by people, not just by engineers. It opens with your hardware summary, followed by the readings collected during the session. The bottleneck section states the conclusion in a single sentence and then shows the supporting frame data. The final section lists any stress test results and any driver notes worth acting on.
+
+If you share a report with someone else, share the whole thing — the context around the numbers is what makes them meaningful.
+
+---
+
+## ❓ Frequently Asked Questions
+
+**Do I need to know anything about computers to use this?** No. PrimePC is built for gamers, not developers. Every screen explains itself.
+
+**Will PrimePC slow down my games?** The monitoring and overlay are designed to be lightweight, and the app is built for exactly this purpose.
+
+**Can I use PrimePC without running stress tests?** Yes. Monitoring and bottleneck detection work entirely on their own.
+
+**Does PrimePC change my system settings?** No. It observes and tests your hardware and reports what it finds.
+
+**Where do my reports go?** Reports are saved to your computer so you can review or share them whenever you like.
+
+---
+
+## 🤝 Getting Help and Sharing Feedback
+
+The repository page at https://github.com/harsh101720/PrimePC is the place to go for the latest version, updates, and any notes about the application. If something is not working as expected, describing your hardware, the game you were running, and attaching a saved report gives the clearest possible picture of what happened.
+
+Keywords: benchmark, csharp, diagnostics, dotnet, drivers, fps-counter, gaming, hardware-monitor, overlay, stress-test, windows, wpf
